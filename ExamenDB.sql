@@ -498,6 +498,24 @@ begin
 end
 go
 
+-- Preguntas que fallo o no respondio en un intento (para la pagina de resultado)
+create procedure sp_Intento_Falladas
+    @IdIntento int
+as
+begin
+    select pr.Enunciado as 'Pregunta',
+           isnull(elegida.Descripcion, 'Sin responder') as 'Su respuesta',
+           correcta.Descripcion as 'Respuesta correcta'
+    from Pregunta pr
+    left join IntentoRespuesta ir on ir.IdPregunta = pr.IdPregunta and ir.IdIntento = @IdIntento
+    left join Respuesta elegida on elegida.IdRespuesta = ir.IdRespuesta
+    left join Respuesta correcta on correcta.IdPregunta = pr.IdPregunta and correcta.EsCorrecta = 1
+    where exists (select 1 from Respuesta r where r.IdPregunta = pr.IdPregunta)
+      and isnull(elegida.EsCorrecta, 0) = 0
+    order by pr.IdPregunta
+end
+go
+
 -- Guarda la nota. Solo funciona una vez: si ya estaba finalizado no cambia nada.
 create procedure sp_Intento_Finalizar
     @IdIntento int,
@@ -536,10 +554,7 @@ begin
     select i.IdIntento as 'Intento', p.Nombre + ' ' + p.Apellidos as 'Estudiante',
            convert(varchar(16), i.FechaInicio, 120) as 'Inicio',
            convert(varchar(16), i.FechaFin, 120) as 'Fin',
-           i.Aciertos, i.Nota,
-           case when i.Finalizado = 0 then 'En curso'
-                when i.Nota >= 70 then 'Aprobado'
-                else 'Reprobado' end as 'Estado'
+           i.Aciertos, i.Nota
     from Intento i
     inner join Usuario u on u.IdUsuario = i.IdUsuario
     inner join Persona p on p.IdPersona = u.IdPersona
