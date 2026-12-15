@@ -1,0 +1,261 @@
+﻿/* Hoja de estilos unica del sitio */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Segoe UI, Arial, sans-serif;
+    font-size: 16px;
+    color: #1f2933;
+    background-color: #f3f5f8;
+}
+
+h1 {
+    font-size: 26px;
+    margin: 0 0 16px 0;
+}
+
+h2 {
+    font-size: 19px;
+    margin: 24px 0 10px 0;
+}
+
+/* ---------- Barra y menu ---------- */
+
+.barra {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    background-color: #12355b;
+    color: white;
+}
+
+.marca {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.usuario {
+    font-size: 14px;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 20px;
+    background-color: #1d4e89;
+}
+
+.menu input {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    background-color: transparent;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.menu input:hover {
+    background-color: #12355b;
+}
+
+.menu .salir {
+    margin-left: auto;
+    background-color: #8a1c1c;
+}
+
+.contenido {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 24px 20px;
+}
+
+/* ---------- Formularios ---------- */
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    max-width: 480px;
+}
+
+.formulario label {
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+input[type=text], input[type=password] {
+    padding: 9px;
+    margin-top: 4px;
+    border: 1px solid #b8c2cc;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+.botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0;
+}
+
+.boton {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 4px;
+    background-color: #1d4e89;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.boton:hover {
+    background-color: #12355b;
+}
+
+.boton:disabled {
+    background-color: #9aa5b1;
+    cursor: default;
+}
+
+.secundario {
+    background-color: #52606d;
+}
+
+.peligro {
+    background-color: #a61b1b;
+}
+
+.mensaje {
+    display: block;
+    margin: 8px 0;
+    color: #a61b1b;
+    font-weight: 600;
+}
+
+/* ---------- Tablas ---------- */
+
+.tabla-scroll {
+    overflow-x: auto;
+}
+
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+.tabla th {
+    background-color: #12355b;
+    color: white;
+    text-align: left;
+    padding: 8px;
+}
+
+.tabla td {
+    padding: 8px;
+    border-bottom: 1px solid #d9e2ec;
+}
+
+/* ---------- Examen y resultado ---------- */
+
+.tarjeta {
+    background-color: white;
+    border-radius: 6px;
+    padding: 20px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+.numero {
+    color: #52606d;
+    margin-top: 0;
+}
+
+.pregunta {
+    display: block;
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+.opciones td {
+    padding: 6px 0;
+}
+
+.opciones label {
+    margin-left: 6px;
+    font-size: 17px;
+}
+
+.nota {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.aprobado {
+    color: #1e7b34;
+    font-weight: bold;
+}
+
+.reprobado {
+    color: #a61b1b;
+    font-weight: bold;
+}
+
+/* ---------- Login ---------- */
+
+.fondo-login {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #12355b;
+}
+
+.caja-login {
+    display: flex;
+    flex-direction: column;
+    width: 90%;
+    max-width: 360px;
+    padding: 28px;
+    border-radius: 6px;
+    background-color: white;
+}
+
+.caja-login h1 {
+    margin-bottom: 4px;
+}
+
+.caja-login label {
+    margin-top: 12px;
+    font-weight: 600;
+}
+
+.caja-login .boton {
+    margin-top: 20px;
+}
+
+/* ---------- Celular ---------- */
+
+@media (max-width: 600px) {
+    .barra {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .menu .salir {
+        margin-left: 0;
+    }
+
+    .contenido {
+        padding: 16px 12px;
+    }
+
+    .boton {
+        width: 100%;
+    }
+}
