@@ -9,7 +9,8 @@ namespace ExamenUH.CapaLogica
     // Reglas del examen: calificar y decidir si aprueba
     public class Examen_Logica
     {
-        public const decimal NotaMinima = 70;
+        // Nota minima para aprobar
+        public static decimal NotaMinima = 70;
 
         public static int IniciarExamen(int idUsuario)
         {
@@ -37,10 +38,10 @@ namespace ExamenUH.CapaLogica
         }
 
         // Nota en escala de 0 a 100
-        public static decimal CalcularNota(int aciertos, int total)
+        public static decimal CalcularNota(decimal aciertos, decimal total)
         {
             if (total == 0) return 0;
-            return Math.Round(aciertos * 100m / total, 2);
+            return aciertos * 100 / total;
         }
 
         public static bool Aprobo(decimal nota)
@@ -75,22 +76,14 @@ namespace ExamenUH.CapaLogica
             return Examen_Datos.ObtenerFalladas(idIntento);
         }
 
-        // El administrador ve todos los intentos; el estudiante solo los suyos.
-        // El estado (aprobado o reprobado) se decide aqui con la misma regla de Aprobo.
+        // El administrador ve todos los intentos (0); el estudiante solo los suyos
         public static DataTable Historial(int idUsuario, bool esAdministrador)
         {
-            DataTable tabla;
-            if (esAdministrador) tabla = Examen_Datos.Historial(null);
-            else tabla = Examen_Datos.Historial(idUsuario);
-
-            tabla.Columns.Add("Estado");
-            foreach (DataRow fila in tabla.Rows)
+            if (esAdministrador)
             {
-                if (fila["Nota"] == DBNull.Value) fila["Estado"] = "En curso";
-                else if (Aprobo((decimal)fila["Nota"])) fila["Estado"] = "Aprobado";
-                else fila["Estado"] = "Reprobado";
+                return Examen_Datos.Historial(0, NotaMinima);
             }
-            return tabla;
+            return Examen_Datos.Historial(idUsuario, NotaMinima);
         }
     }
 }

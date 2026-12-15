@@ -52,7 +52,7 @@ namespace ExamenUH.CapaPresentacion
             int.TryParse(txtIdTipo.Text, out idTipo);
             pregunta.IdPregunta = LeerIdPregunta();
             pregunta.IdTipo = idTipo;
-            pregunta.Enunciado = txtEnunciado.Text.Trim();
+            pregunta.Enunciado = txtEnunciado.Text;
             return pregunta;
         }
 
@@ -63,8 +63,8 @@ namespace ExamenUH.CapaPresentacion
             int.TryParse(txtIdOpcion.Text, out idOpcion);
             opcion.IdRespuesta = idOpcion;
             opcion.IdPregunta = LeerIdPregunta();
-            opcion.Descripcion = txtDescripcion.Text.Trim();
-            opcion.EsCorrecta = txtCorrecta.Text.Trim() == "1";
+            opcion.Descripcion = txtDescripcion.Text;
+            opcion.EsCorrecta = txtCorrecta.Text == "1";
             return opcion;
         }
 

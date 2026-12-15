@@ -12,7 +12,7 @@ namespace ExamenUH.CapaPresentacion
 
         protected void btnIngresar_Click(object sender, EventArgs e)
         {
-            if (txtCorreo.Text.Trim() == "" || txtClave.Text == "")
+            if (txtCorreo.Text == "" || txtClave.Text == "")
             {
                 lblMensaje.Text = "Escriba el correo y la clave.";
                 return;

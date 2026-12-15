@@ -14,9 +14,9 @@ namespace ExamenUH.CapaLogica
 
         private static string Validar(Cls_Persona persona)
         {
-            if (string.IsNullOrWhiteSpace(persona.Identificacion)) return "La identificación es obligatoria.";
-            if (string.IsNullOrWhiteSpace(persona.Nombre)) return "El nombre es obligatorio.";
-            if (string.IsNullOrWhiteSpace(persona.Apellidos)) return "Los apellidos son obligatorios.";
+            if (string.IsNullOrEmpty(persona.Identificacion)) return "La identificación es obligatoria.";
+            if (string.IsNullOrEmpty(persona.Nombre)) return "El nombre es obligatorio.";
+            if (string.IsNullOrEmpty(persona.Apellidos)) return "Los apellidos son obligatorios.";
             return "";
         }
 
@@ -26,8 +26,8 @@ namespace ExamenUH.CapaLogica
             if (error != "") return error;
 
             int resultado = Personas_Datos.Agregar(persona);
-            if (resultado == DBconn.Repetido) return "Ya existe una persona con esa identificación.";
-            if (resultado != DBconn.Correcto) return "No se pudo agregar la persona.";
+            if (resultado == -1) return "Ya existe una persona con esa identificación.";
+            if (resultado != 1) return "No se pudo agregar la persona.";
             return "Persona agregada.";
         }
 
@@ -38,8 +38,8 @@ namespace ExamenUH.CapaLogica
             if (error != "") return error;
 
             int resultado = Personas_Datos.Actualizar(persona);
-            if (resultado == DBconn.Repetido) return "Ya existe una persona con esa identificación.";
-            if (resultado != DBconn.Correcto) return "No se pudo actualizar la persona.";
+            if (resultado == -1) return "Ya existe una persona con esa identificación.";
+            if (resultado != 1) return "No se pudo actualizar la persona.";
             return "Persona actualizada.";
         }
 
@@ -48,8 +48,8 @@ namespace ExamenUH.CapaLogica
             if (idPersona <= 0) return "Escriba el código de la persona que quiere eliminar.";
 
             int resultado = Personas_Datos.Eliminar(idPersona);
-            if (resultado == DBconn.EnUso) return "No se puede eliminar: esa persona tiene un usuario.";
-            if (resultado != DBconn.Correcto) return "No se pudo eliminar la persona.";
+            if (resultado == -2) return "No se puede eliminar: esa persona tiene un usuario.";
+            if (resultado != 1) return "No se pudo eliminar la persona.";
             return "Persona eliminada.";
         }
     }

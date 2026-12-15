@@ -24,8 +24,8 @@ namespace ExamenUH.CapaLogica
         // Devuelve el usuario si el correo y la clave son correctos; si no, null
         public static Cls_Usuario IniciarSesion(string correo, string clave)
         {
-            if (string.IsNullOrWhiteSpace(correo) || string.IsNullOrWhiteSpace(clave)) return null;
-            return Usuarios_Datos.Validar(correo.Trim(), CalcularHash(clave));
+            if (string.IsNullOrEmpty(correo) || string.IsNullOrEmpty(clave)) return null;
+            return Usuarios_Datos.Validar(correo, CalcularHash(clave));
         }
 
         public static DataTable Listar()
@@ -37,7 +37,7 @@ namespace ExamenUH.CapaLogica
         {
             if (usuario.IdPersona <= 0) return "Escriba el código de la persona.";
             if (usuario.IdRol <= 0) return "Escriba el código del rol.";
-            if (string.IsNullOrWhiteSpace(usuario.Correo)) return "El correo es obligatorio.";
+            if (string.IsNullOrEmpty(usuario.Correo)) return "El correo es obligatorio.";
             if (!usuario.Correo.Contains("@") || !usuario.Correo.Contains(".")) return "El correo no es válido.";
             return "";
         }
@@ -51,12 +51,12 @@ namespace ExamenUH.CapaLogica
         {
             string error = Validar(usuario);
             if (error != "") return error;
-            if (string.IsNullOrWhiteSpace(usuario.Clave)) return "La clave es obligatoria.";
+            if (string.IsNullOrEmpty(usuario.Clave)) return "La clave es obligatoria.";
 
             int resultado = Usuarios_Datos.Agregar(usuario, CalcularHash(usuario.Clave));
-            if (resultado == DBconn.Repetido) return MensajeRepetido();
-            if (resultado == DBconn.EnUso) return "La persona o el rol no existen.";
-            if (resultado != DBconn.Correcto) return "No se pudo agregar el usuario.";
+            if (resultado == -1) return MensajeRepetido();
+            if (resultado == -2) return "La persona o el rol no existen.";
+            if (resultado != 1) return "No se pudo agregar el usuario.";
             return "Usuario agregado.";
         }
 
@@ -68,12 +68,12 @@ namespace ExamenUH.CapaLogica
             if (error != "") return error;
 
             string hash = null;
-            if (!string.IsNullOrWhiteSpace(usuario.Clave)) hash = CalcularHash(usuario.Clave);
+            if (!string.IsNullOrEmpty(usuario.Clave)) hash = CalcularHash(usuario.Clave);
 
             int resultado = Usuarios_Datos.Actualizar(usuario, hash);
-            if (resultado == DBconn.Repetido) return MensajeRepetido();
-            if (resultado == DBconn.EnUso) return "La persona o el rol no existen.";
-            if (resultado != DBconn.Correcto) return "No se pudo actualizar el usuario.";
+            if (resultado == -1) return MensajeRepetido();
+            if (resultado == -2) return "La persona o el rol no existen.";
+            if (resultado != 1) return "No se pudo actualizar el usuario.";
             return "Usuario actualizado.";
         }
 
@@ -83,8 +83,8 @@ namespace ExamenUH.CapaLogica
             if (idUsuario == idUsuarioActual) return "No puede eliminar su propio usuario.";
 
             int resultado = Usuarios_Datos.Eliminar(idUsuario);
-            if (resultado == DBconn.EnUso) return "No se puede eliminar: el usuario tiene intentos de examen.";
-            if (resultado != DBconn.Correcto) return "No se pudo eliminar el usuario.";
+            if (resultado == -2) return "No se puede eliminar: el usuario tiene intentos de examen.";
+            if (resultado != 1) return "No se pudo eliminar el usuario.";
             return "Usuario eliminado.";
         }
     }

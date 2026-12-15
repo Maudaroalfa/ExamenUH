@@ -16,7 +16,7 @@ namespace ExamenUH.CapaLogica
         public static string Agregar(Cls_Pregunta pregunta)
         {
             if (pregunta.IdTipo <= 0) return "Escriba el código del tipo.";
-            if (string.IsNullOrWhiteSpace(pregunta.Enunciado)) return "El enunciado es obligatorio.";
+            if (string.IsNullOrEmpty(pregunta.Enunciado)) return "El enunciado es obligatorio.";
 
             pregunta.IdPregunta = Preguntas_Datos.Agregar(pregunta);
             if (pregunta.IdPregunta == 0) return "No se pudo agregar la pregunta (revise el código del tipo).";
@@ -27,11 +27,11 @@ namespace ExamenUH.CapaLogica
         {
             if (pregunta.IdPregunta <= 0) return "Escriba el código de la pregunta.";
             if (pregunta.IdTipo <= 0) return "Escriba el código del tipo.";
-            if (string.IsNullOrWhiteSpace(pregunta.Enunciado)) return "El enunciado es obligatorio.";
+            if (string.IsNullOrEmpty(pregunta.Enunciado)) return "El enunciado es obligatorio.";
 
             int resultado = Preguntas_Datos.Actualizar(pregunta);
-            if (resultado == DBconn.EnUso) return "Ese tipo no existe.";
-            if (resultado != DBconn.Correcto) return "No se pudo actualizar la pregunta.";
+            if (resultado == -2) return "Ese tipo no existe.";
+            if (resultado != 1) return "No se pudo actualizar la pregunta.";
             return "Pregunta actualizada.";
         }
 
@@ -42,8 +42,8 @@ namespace ExamenUH.CapaLogica
             if (idPregunta <= 0) return "Escriba el código de la pregunta.";
 
             int resultado = Preguntas_Datos.Eliminar(idPregunta);
-            if (resultado == DBconn.EnUso) return "No se puede eliminar: la pregunta ya fue respondida en algún examen.";
-            if (resultado != DBconn.Correcto) return "No se pudo eliminar la pregunta.";
+            if (resultado == -2) return "No se puede eliminar: la pregunta ya fue respondida en algún examen.";
+            if (resultado != 1) return "No se pudo eliminar la pregunta.";
             return "Pregunta eliminada junto con sus opciones.";
         }
 
@@ -57,7 +57,7 @@ namespace ExamenUH.CapaLogica
         private static string ValidarOpcion(Cls_Respuesta respuesta)
         {
             if (respuesta.IdPregunta <= 0) return "Escriba el código de la pregunta.";
-            if (string.IsNullOrWhiteSpace(respuesta.Descripcion)) return "La descripción de la opción es obligatoria.";
+            if (string.IsNullOrEmpty(respuesta.Descripcion)) return "La descripción de la opción es obligatoria.";
 
             // Regla: una sola respuesta correcta por pregunta
             if (respuesta.EsCorrecta && Respuestas_Datos.ContarCorrectas(respuesta.IdPregunta, respuesta.IdRespuesta) > 0)
@@ -71,9 +71,9 @@ namespace ExamenUH.CapaLogica
             if (error != "") return error;
 
             int resultado = Respuestas_Datos.Agregar(respuesta);
-            if (resultado == DBconn.EnUso) return "Esa pregunta no existe.";
-            if (resultado == DBconn.Repetido) return "Esta pregunta ya tiene una respuesta correcta.";
-            if (resultado != DBconn.Correcto) return "No se pudo agregar la opción.";
+            if (resultado == -2) return "Esa pregunta no existe.";
+            if (resultado == -1) return "Esta pregunta ya tiene una respuesta correcta.";
+            if (resultado != 1) return "No se pudo agregar la opción.";
             return "Opción agregada.";
         }
 
@@ -84,8 +84,8 @@ namespace ExamenUH.CapaLogica
             if (error != "") return error;
 
             int resultado = Respuestas_Datos.Actualizar(respuesta);
-            if (resultado == DBconn.Repetido) return "Esta pregunta ya tiene una respuesta correcta.";
-            if (resultado != DBconn.Correcto) return "No se pudo actualizar la opción.";
+            if (resultado == -1) return "Esta pregunta ya tiene una respuesta correcta.";
+            if (resultado != 1) return "No se pudo actualizar la opción.";
             return "Opción actualizada.";
         }
 
@@ -94,8 +94,8 @@ namespace ExamenUH.CapaLogica
             if (idRespuesta <= 0) return "Escriba el código de la opción.";
 
             int resultado = Respuestas_Datos.Eliminar(idRespuesta, idPregunta);
-            if (resultado == DBconn.EnUso) return "No se puede eliminar: esa opción ya fue elegida en algún examen.";
-            if (resultado != DBconn.Correcto) return "No se pudo eliminar la opción.";
+            if (resultado == -2) return "No se puede eliminar: esa opción ya fue elegida en algún examen.";
+            if (resultado != 1) return "No se pudo eliminar la opción.";
             return "Opción eliminada.";
         }
     }

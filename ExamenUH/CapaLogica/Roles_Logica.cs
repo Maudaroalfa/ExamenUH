@@ -14,22 +14,22 @@ namespace ExamenUH.CapaLogica
 
         public static string Agregar(Cls_Rol rol)
         {
-            if (string.IsNullOrWhiteSpace(rol.Nombre)) return "El nombre del rol es obligatorio.";
+            if (string.IsNullOrEmpty(rol.Nombre)) return "El nombre del rol es obligatorio.";
 
             int resultado = Roles_Datos.Agregar(rol);
-            if (resultado == DBconn.Repetido) return "Ya existe un rol con ese nombre.";
-            if (resultado != DBconn.Correcto) return "No se pudo agregar el rol.";
+            if (resultado == -1) return "Ya existe un rol con ese nombre.";
+            if (resultado != 1) return "No se pudo agregar el rol.";
             return "Rol agregado.";
         }
 
         public static string Actualizar(Cls_Rol rol)
         {
             if (rol.IdRol <= 0) return "Escriba el código del rol que quiere actualizar.";
-            if (string.IsNullOrWhiteSpace(rol.Nombre)) return "El nombre del rol es obligatorio.";
+            if (string.IsNullOrEmpty(rol.Nombre)) return "El nombre del rol es obligatorio.";
 
             int resultado = Roles_Datos.Actualizar(rol);
-            if (resultado == DBconn.Repetido) return "Ya existe un rol con ese nombre.";
-            if (resultado != DBconn.Correcto) return "No se pudo actualizar el rol.";
+            if (resultado == -1) return "Ya existe un rol con ese nombre.";
+            if (resultado != 1) return "No se pudo actualizar el rol.";
             return "Rol actualizado.";
         }
 
@@ -38,8 +38,8 @@ namespace ExamenUH.CapaLogica
             if (idRol <= 0) return "Escriba el código del rol que quiere eliminar.";
 
             int resultado = Roles_Datos.Eliminar(idRol);
-            if (resultado == DBconn.EnUso) return "No se puede eliminar: hay usuarios con ese rol.";
-            if (resultado != DBconn.Correcto) return "No se pudo eliminar el rol.";
+            if (resultado == -2) return "No se puede eliminar: hay usuarios con ese rol.";
+            if (resultado != 1) return "No se pudo eliminar el rol.";
             return "Rol eliminado.";
         }
     }

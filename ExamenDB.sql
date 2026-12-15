@@ -537,7 +537,7 @@ create procedure sp_Intento_Obtener
 as
 begin
     select i.IdIntento, i.IdUsuario, p.Nombre + ' ' + p.Apellidos as NombreCompleto,
-           i.FechaInicio, i.FechaFin, isnull(i.TotalPreguntas, 0) as TotalPreguntas,
+           isnull(i.TotalPreguntas, 0) as TotalPreguntas,
            isnull(i.Aciertos, 0) as Aciertos, isnull(i.Nota, 0) as Nota, i.Finalizado
     from Intento i
     inner join Usuario u on u.IdUsuario = i.IdUsuario
@@ -546,19 +546,23 @@ begin
 end
 go
 
--- Historial: si @IdUsuario es null devuelve todos (administrador)
+-- Historial: si @IdUsuario es 0 devuelve todos (administrador)
 create procedure sp_Intento_Historial
-    @IdUsuario int = null
+    @IdUsuario int,
+    @NotaMinima decimal(5,2)
 as
 begin
     select i.IdIntento as 'Intento', p.Nombre + ' ' + p.Apellidos as 'Estudiante',
            convert(varchar(16), i.FechaInicio, 120) as 'Inicio',
            convert(varchar(16), i.FechaFin, 120) as 'Fin',
-           i.Aciertos, i.Nota
+           i.Aciertos, i.Nota,
+           case when i.Finalizado = 0 then 'En curso'
+                when i.Nota >= @NotaMinima then 'Aprobado'
+                else 'Reprobado' end as 'Estado'
     from Intento i
     inner join Usuario u on u.IdUsuario = i.IdUsuario
     inner join Persona p on p.IdPersona = u.IdPersona
-    where @IdUsuario is null or i.IdUsuario = @IdUsuario
+    where @IdUsuario = 0 or i.IdUsuario = @IdUsuario
     order by i.IdIntento desc
 end
 go

@@ -1,4 +1,4 @@
-﻿using System.Configuration;
+using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
 
@@ -7,12 +7,6 @@ namespace ExamenUH.CapaDatos
     // Unica clase que sabe como conectarse a SQL Server
     public class DBconn
     {
-        // Resultados de Ejecutar
-        public const int Correcto = 1;
-        public const int Error = 0;
-        public const int Repetido = -1;   // se rompio un unique o una llave primaria
-        public const int EnUso = -2;      // se rompio una llave foranea
-
         public static SqlConnection obtenerConexion()
         {
             string s = ConfigurationManager.ConnectionStrings["conexion"].ConnectionString;
@@ -21,9 +15,11 @@ namespace ExamenUH.CapaDatos
             return conexion;
         }
 
-        // Ejecuta un insert, update o delete y devuelve uno de los resultados de arriba
+        // Ejecuta un insert, update o delete.
+        // Devuelve: 1 = bien, 0 = error, -1 = dato repetido, -2 = esta en uso (llave foranea)
         public static int Ejecutar(SqlCommand cmd)
         {
+            int resultado = 0;
             try
             {
                 using (SqlConnection conexion = obtenerConexion())
@@ -31,18 +27,30 @@ namespace ExamenUH.CapaDatos
                     cmd.Connection = conexion;
                     cmd.CommandType = CommandType.StoredProcedure;
                     cmd.ExecuteNonQuery();
-                    return Correcto;
+                    resultado = 1;
                 }
             }
             catch (SqlException ex)
             {
-                if (ex.Number == 2627 || ex.Number == 2601) return Repetido;
-                if (ex.Number == 547) return EnUso;
-                return Error;
+                // 2627 y 2601: se repitio un valor unique
+                if (ex.Number == 2627 || ex.Number == 2601)
+                {
+                    resultado = -1;
+                }
+                // 547: se rompio una llave foranea
+                else if (ex.Number == 547)
+                {
+                    resultado = -2;
+                }
+                else
+                {
+                    resultado = 0;
+                }
             }
+            return resultado;
         }
 
-        // Ejecuta un select y devuelve la tabla con los resultados
+        // Ejecuta un select y devuelve la tabla para el GridView
         public static DataTable Consultar(SqlCommand cmd)
         {
             using (SqlConnection conexion = obtenerConexion())
@@ -59,14 +67,18 @@ namespace ExamenUH.CapaDatos
         // Ejecuta un select que devuelve un solo numero
         public static int ConsultarNumero(SqlCommand cmd)
         {
+            int numero = 0;
             using (SqlConnection conexion = obtenerConexion())
             {
                 cmd.Connection = conexion;
                 cmd.CommandType = CommandType.StoredProcedure;
-                object valor = cmd.ExecuteScalar();
-                if (valor == null) return 0;
-                return (int)valor;
+                SqlDataReader registro = cmd.ExecuteReader();
+                if (registro.Read())
+                {
+                    numero = registro.GetInt32(0);
+                }
             }
+            return numero;
         }
     }
 }

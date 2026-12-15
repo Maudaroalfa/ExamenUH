@@ -46,7 +46,7 @@ namespace ExamenUH.CapaPresentacion
             usuario.IdPersona = numero;
             int.TryParse(txtIdRol.Text, out numero);
             usuario.IdRol = numero;
-            usuario.Correo = txtCorreo.Text.Trim();
+            usuario.Correo = txtCorreo.Text;
             usuario.Clave = txtClave.Text;
             return usuario;
         }

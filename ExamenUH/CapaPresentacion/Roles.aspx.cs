@@ -41,7 +41,7 @@ namespace ExamenUH.CapaPresentacion
         {
             Cls_Rol rol = new Cls_Rol();
             rol.IdRol = LeerCodigo();
-            rol.Nombre = txtNombre.Text.Trim();
+            rol.Nombre = txtNombre.Text;
             return rol;
         }
 

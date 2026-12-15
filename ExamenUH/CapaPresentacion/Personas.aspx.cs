@@ -41,9 +41,9 @@ namespace ExamenUH.CapaPresentacion
         {
             Cls_Persona persona = new Cls_Persona();
             persona.IdPersona = LeerCodigo();
-            persona.Identificacion = txtIdentificacion.Text.Trim();
-            persona.Nombre = txtNombre.Text.Trim();
-            persona.Apellidos = txtApellidos.Text.Trim();
+            persona.Identificacion = txtIdentificacion.Text;
+            persona.Nombre = txtNombre.Text;
+            persona.Apellidos = txtApellidos.Text;
             return persona;
         }
 

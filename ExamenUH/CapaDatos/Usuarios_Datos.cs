@@ -47,18 +47,23 @@ namespace ExamenUH.CapaDatos
         // Devuelve el usuario si el correo y el hash coinciden; si no, null
         public static Cls_Usuario Validar(string correo, string claveHash)
         {
-            SqlCommand cmd = new SqlCommand("sp_Usuario_Validar");
-            cmd.Parameters.AddWithValue("@Correo", correo);
-            cmd.Parameters.AddWithValue("@ClaveHash", claveHash);
-            DataTable tabla = DBconn.Consultar(cmd);
-
-            if (tabla.Rows.Count == 0) return null;
-
-            Cls_Usuario usuario = new Cls_Usuario();
-            usuario.IdUsuario = (int)tabla.Rows[0]["IdUsuario"];
-            usuario.NombreCompleto = tabla.Rows[0]["NombreCompleto"].ToString();
-            usuario.Rol = tabla.Rows[0]["Rol"].ToString();
-            usuario.Correo = correo;
+            Cls_Usuario usuario = null;
+            using (SqlConnection conexion = DBconn.obtenerConexion())
+            {
+                SqlCommand cmd = new SqlCommand("sp_Usuario_Validar", conexion);
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.AddWithValue("@Correo", correo);
+                cmd.Parameters.AddWithValue("@ClaveHash", claveHash);
+                SqlDataReader registro = cmd.ExecuteReader();
+                if (registro.Read())
+                {
+                    usuario = new Cls_Usuario();
+                    usuario.IdUsuario = Convert.ToInt32(registro["IdUsuario"]);
+                    usuario.NombreCompleto = registro["NombreCompleto"].ToString();
+                    usuario.Rol = registro["Rol"].ToString();
+                    usuario.Correo = correo;
+                }
+            }
             return usuario;
         }
     }

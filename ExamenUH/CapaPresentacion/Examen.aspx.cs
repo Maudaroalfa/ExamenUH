@@ -102,8 +102,8 @@ namespace ExamenUH.CapaPresentacion
             int idIntento = (int)Session["IdIntento"];
             Examen_Logica.FinalizarExamen(idIntento, (int)Session["IdUsuario"]);
 
-            Session.Remove("IdIntento");
-            Session.Remove("Indice");
+            Session["IdIntento"] = null;
+            Session["Indice"] = null;
             Session["IdResultado"] = idIntento;
             Response.Redirect("Notafinal.aspx");
         }

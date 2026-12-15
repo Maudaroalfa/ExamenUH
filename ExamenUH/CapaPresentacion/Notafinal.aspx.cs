@@ -36,7 +36,7 @@ namespace ExamenUH.CapaPresentacion
                 return;
             }
 
-            lblNota.Text = intento.Nota.ToString("0.##");
+            lblNota.Text = intento.Nota.ToString();
             lblAciertos.Text = intento.Aciertos + " de " + intento.TotalPreguntas;
 
             if (Examen_Logica.Aprobo(intento.Nota))

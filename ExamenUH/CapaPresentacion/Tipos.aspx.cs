@@ -41,7 +41,7 @@ namespace ExamenUH.CapaPresentacion
         {
             Cls_Tipo tipo = new Cls_Tipo();
             tipo.IdTipo = LeerCodigo();
-            tipo.Nombre = txtNombre.Text.Trim();
+            tipo.Nombre = txtNombre.Text;
             return tipo;
         }
 
