@@ -1,7 +1,4 @@
-﻿-- ExamenDB: base de datos del proyecto ExamenUH
--- Se ejecuta completo de principio a fin (F5 en SSMS).
--- Si la base ya existe, la borra y la vuelve a crear.
-
+﻿
 use master
 go
 

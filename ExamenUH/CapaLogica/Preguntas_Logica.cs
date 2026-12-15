@@ -12,15 +12,33 @@ namespace ExamenUH.CapaLogica
             return Preguntas_Datos.Listar();
         }
 
-        // Si se agrega, deja en pregunta.IdPregunta el codigo nuevo
-        public static string Agregar(Cls_Pregunta pregunta)
+        // Agrega la pregunta y despues sus opciones.
+        // correcta es el numero de la opcion correcta (1, 2, 3 o 4)
+        public static string Agregar(Cls_Pregunta pregunta, string[] opciones, int correcta)
         {
-            if (pregunta.IdTipo <= 0) return "Escriba el código del tipo.";
-            if (string.IsNullOrEmpty(pregunta.Enunciado)) return "El enunciado es obligatorio.";
+            if (pregunta.IdTipo <= 0) return "Escoja el tipo de pregunta.";
+            if (string.IsNullOrEmpty(pregunta.Enunciado)) return "Escriba la pregunta.";
+            if (opciones[0] == "" || opciones[1] == "") return "Escriba al menos las opciones 1 y 2.";
+            if (opciones[correcta - 1] == "") return "La opción correcta está vacía.";
 
             pregunta.IdPregunta = Preguntas_Datos.Agregar(pregunta);
-            if (pregunta.IdPregunta == 0) return "No se pudo agregar la pregunta (revise el código del tipo).";
-            return "Pregunta " + pregunta.IdPregunta + " agregada. Ahora agregue sus opciones.";
+            if (pregunta.IdPregunta == 0) return "No se pudo agregar la pregunta.";
+
+            for (int i = 0; i < opciones.Length; i++)
+            {
+                // Las opciones vacias no se guardan
+                if (opciones[i] != "")
+                {
+                    Cls_Respuesta opcion = new Cls_Respuesta();
+                    opcion.IdPregunta = pregunta.IdPregunta;
+                    opcion.Descripcion = opciones[i];
+                    opcion.EsCorrecta = (i + 1 == correcta);
+
+                    int resultado = Respuestas_Datos.Agregar(opcion);
+                    if (resultado != 1) return "La pregunta " + pregunta.IdPregunta + " se agregó, pero falló la opción " + (i + 1) + ".";
+                }
+            }
+            return "Pregunta " + pregunta.IdPregunta + " agregada con sus opciones.";
         }
 
         public static string Actualizar(Cls_Pregunta pregunta)

@@ -21,8 +21,17 @@ namespace ExamenUH.CapaPresentacion
 
             if (!IsPostBack)
             {
+                LlenarTipos();
                 LlenarPreguntas();
             }
+        }
+
+        private void LlenarTipos()
+        {
+            ddlTipo.DataSource = Tipos_Logica.Listar();
+            ddlTipo.DataTextField = "Nombre";
+            ddlTipo.DataValueField = "Codigo";
+            ddlTipo.DataBind();
         }
 
         private void LlenarPreguntas()
@@ -70,18 +79,31 @@ namespace ExamenUH.CapaPresentacion
 
         // ---------- Pregunta ----------
 
+        // Agrega la pregunta y sus opciones de una sola vez
         protected void btnAgregar_Click(object sender, EventArgs e)
         {
-            Cls_Pregunta pregunta = LeerPregunta();
-            lblMensaje.Text = Preguntas_Logica.Agregar(pregunta);
+            int idTipo;
+            int.TryParse(ddlTipo.SelectedValue, out idTipo);
 
-            // Si se agrego, se deja seleccionada para agregarle las opciones
+            Cls_Pregunta pregunta = new Cls_Pregunta();
+            pregunta.IdTipo = idTipo;
+            pregunta.Enunciado = txtNueva.Text;
+
+            string[] opciones = { txtOpcion1.Text, txtOpcion2.Text, txtOpcion3.Text, txtOpcion4.Text };
+            int correcta = int.Parse(ddlCorrecta.SelectedValue);
+
+            lblMensajeNueva.Text = Preguntas_Logica.Agregar(pregunta, opciones, correcta);
+
+            // Si se agrego, se limpian los campos para escribir otra
             if (pregunta.IdPregunta > 0)
             {
-                txtIdPregunta.Text = pregunta.IdPregunta.ToString();
-                LlenarOpciones(pregunta.IdPregunta);
+                txtNueva.Text = "";
+                txtOpcion1.Text = "";
+                txtOpcion2.Text = "";
+                txtOpcion3.Text = "";
+                txtOpcion4.Text = "";
+                LlenarPreguntas();
             }
-            LlenarPreguntas();
         }
 
         protected void btnActualizar_Click(object sender, EventArgs e)
