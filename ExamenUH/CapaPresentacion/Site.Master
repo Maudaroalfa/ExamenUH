@@ -11,19 +11,23 @@
 <body>
     <form id="form1" runat="server">
         <header class="barra">
-            <span class="marca">Examen UH</span>
-            <asp:Label ID="lblUsuario" runat="server" CssClass="usuario"></asp:Label>
+            <div class="ancho">
+                <span class="marca">Examen UH</span>
+                <asp:Label ID="lblUsuario" runat="server" CssClass="usuario"></asp:Label>
+            </div>
         </header>
 
         <nav class="menu">
-            <asp:Button ID="btnInicio" runat="server" Text="Inicio" OnClick="btnInicio_Click" />
-            <asp:Button ID="btnHistorial" runat="server" Text="Historial" OnClick="btnHistorial_Click" />
-            <asp:Button ID="btnRoles" runat="server" Text="Roles" OnClick="btnRoles_Click" />
-            <asp:Button ID="btnTipos" runat="server" Text="Tipos" OnClick="btnTipos_Click" />
-            <asp:Button ID="btnPersonas" runat="server" Text="Personas" OnClick="btnPersonas_Click" />
-            <asp:Button ID="btnUsuarios" runat="server" Text="Usuarios" OnClick="btnUsuarios_Click" />
-            <asp:Button ID="btnPreguntas" runat="server" Text="Preguntas" OnClick="btnPreguntas_Click" />
-            <asp:Button ID="btnSalir" runat="server" Text="Cerrar sesión" CssClass="salir" OnClick="btnSalir_Click" />
+            <div class="ancho">
+                <asp:Button ID="btnInicio" runat="server" Text="Inicio" OnClick="btnInicio_Click" />
+                <asp:Button ID="btnHistorial" runat="server" Text="Historial" OnClick="btnHistorial_Click" />
+                <asp:Button ID="btnRoles" runat="server" Text="Roles" OnClick="btnRoles_Click" />
+                <asp:Button ID="btnTipos" runat="server" Text="Tipos" OnClick="btnTipos_Click" />
+                <asp:Button ID="btnPersonas" runat="server" Text="Personas" OnClick="btnPersonas_Click" />
+                <asp:Button ID="btnUsuarios" runat="server" Text="Usuarios" OnClick="btnUsuarios_Click" />
+                <asp:Button ID="btnPreguntas" runat="server" Text="Preguntas" OnClick="btnPreguntas_Click" />
+                <asp:Button ID="btnSalir" runat="server" Text="Cerrar sesión" CssClass="salir" OnClick="btnSalir_Click" />
+            </div>
         </nav>
 
         <main class="contenido">
