@@ -2,11 +2,6 @@
 -- Se ejecuta completo de principio a fin (F5 en SSMS).
 -- Si la base ya existe, la borra y la vuelve a crear.
 
--- Necesario para el indice filtrado de Respuesta
-set quoted_identifier on
-set ansi_nulls on
-go
-
 use master
 go
 
@@ -82,10 +77,6 @@ create table Respuesta
     Descripcion varchar(200) not null,
     EsCorrecta bit not null default 0
 )
-go
-
--- Solo puede haber una respuesta correcta por pregunta
-create unique index UX_Respuesta_UnaCorrecta on Respuesta(IdPregunta) where EsCorrecta = 1
 go
 
 -- Un intento es una vez que un usuario hace el examen
@@ -304,8 +295,7 @@ go
 create procedure sp_Pregunta_Listar
 as
 begin
-    select pr.IdPregunta as 'Codigo', t.IdTipo as 'Cod. tipo', t.Nombre as 'Tipo', pr.Enunciado,
-           (select count(*) from Respuesta r where r.IdPregunta = pr.IdPregunta) as 'Opciones'
+    select pr.IdPregunta as 'Codigo', t.IdTipo as 'Cod. tipo', t.Nombre as 'Tipo', pr.Enunciado
     from Pregunta pr
     inner join Tipo t on t.IdTipo = pr.IdTipo
     order by pr.IdPregunta
@@ -349,8 +339,7 @@ create procedure sp_Respuesta_Listar
     @IdPregunta int
 as
 begin
-    select IdRespuesta as 'Codigo', Descripcion as 'Descripción',
-           case when EsCorrecta = 1 then 'Sí' else 'No' end as 'Correcta'
+    select IdRespuesta as 'Codigo', Descripcion as 'Descripción', EsCorrecta as 'Correcta'
     from Respuesta
     where IdPregunta = @IdPregunta
     order by IdRespuesta
